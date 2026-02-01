@@ -1,0 +1,79 @@
+// Decimal to Binary //
+
+#include<stdio.h>
+int main(){
+    int num;
+    scanf("%d",&num);
+    int bin=0,place=1;
+    while(num!=0){
+        int rem=num%2;
+        bin=bin+rem*place;
+        place=place*10;
+        num=num/2;
+    }
+    printf("%d",bin);
+}
+
+
+// Decimal to Octal //
+
+#include<stdio.h>
+int main(){
+    int num;
+    scanf("%d",&num);
+    int oct=0,place=1;
+    while(num!=0){
+        int rem=num%8;
+        oct=oct+rem*place;
+        place=place*10;
+        num=num/8;
+    }
+    printf("%d",oct);
+}
+
+
+// Decimal to Hexadecimal //
+
+#include<stdio.h>
+#include<string.h>
+void strrev(char *str) {
+    int i=0,j=strlen(str)-1;
+    char temp;
+    while (i<j){
+        temp=str[i];
+        str[i]=str[j];
+        str[j]=temp;
+        i++;
+        j--;
+    }
+}
+
+int main(){
+    int num;
+    scanf("%d",&num);
+    char hexa[50];
+    while(num!=0){
+        int rem=num%16;
+        char str[2];
+        if(rem>=0 && rem<=9)
+            sprintf(str,"%d",rem);
+        else if(rem==10)
+            str[0]='A';
+        else if(rem==11)
+            str[0]='B';
+        else if(rem==12)
+            str[0]='C';
+        else if(rem==13)
+            str[0]='D';
+        else if(rem==14)
+            str[0]='E';
+        else
+            str[0]='F';
+        str[1]='\0';
+        strcat(hexa,str);
+        num=num/16;
+    }
+    strrev(hexa);
+    printf("%s",hexa);
+}
+
